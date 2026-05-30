@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keane Marketing Group</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,200;0,300;0,400;1,200;1,300&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #b8965a;
+      --gold-light: #d4b07a;
+      --charcoal: #1c1c1c;
+      --dark: #111111;
+      --off-white: #f9f7f4;
+      --mid-gray: #6b6b6b;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Montserrat', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      color: var(--charcoal);
+      background: #fff;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid rgba(184,150,90,0.2);
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem; text-decoration: none;
+    }
+
+    /* SVG monogram */
+    .nav-logo svg { width: 36px; height: 36px; }
+
+    .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .nav-logo-text span:first-child {
+      font-family: var(--serif); font-size: 1rem; letter-spacing: 0.2em;
+      color: var(--charcoal); font-weight: 300;
+    }
+    .nav-logo-text span:last-child {
+      font-family: var(--sans); font-size: 0.48rem; letter-spacing: 0.25em;
+      color: var(--gold); font-weight: 400; margin-top: 2px;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--charcoal); text-decoration: none;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-family: var(--sans); font-size: 0.68rem; letter-spacing: 0.15em;
+      text-transform: uppercase; font-weight: 500;
+      padding: 0.65rem 1.6rem;
+      border: 1px solid var(--gold); color: var(--gold);
+      text-decoration: none; transition: all 0.25s;
+    }
+    .nav-cta:hover { background: var(--gold); color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      background: #fff;
+      padding: 8rem 2rem 5rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(184,150,90,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Logo mark (SVG recreation) */
+    .hero-logo { margin-bottom: 2.5rem; }
+    .hero-logo svg { width: 110px; height: 110px; filter: drop-shadow(0 2px 12px rgba(184,150,90,0.15)); }
+
+    .hero-name {
+      font-family: var(--serif); font-size: clamp(3rem, 7vw, 6rem);
+      letter-spacing: 0.28em; color: var(--charcoal); font-weight: 200;
+      line-height: 1; margin-bottom: 0.6rem;
+    }
+
+    .hero-divider {
+      width: 160px; height: 1px; background: var(--gold);
+      margin: 0.8rem auto;
+    }
+
+    .hero-sub {
+      font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--gold); font-weight: 400;
+      margin-bottom: 3rem;
+    }
+
+    .hero-tagline {
+      font-family: var(--serif); font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--mid-gray); font-weight: 300; font-style: italic;
+      max-width: 560px; line-height: 1.6; margin-bottom: 3rem;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; font-weight: 500;
+      padding: 1rem 2.8rem;
+      border: 1px solid var(--charcoal); color: var(--charcoal);
+      text-decoration: none; transition: all 0.3s;
+    }
+    .hero-btn:hover { background: var(--charcoal); color: #fff; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold); font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    .section-heading {
+      font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--charcoal); font-weight: 300; line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .section-divider {
+      width: 60px; height: 1px; background: var(--gold); margin-bottom: 2rem;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+      background: var(--off-white);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .about-text p {
+      font-family: var(--sans); font-size: 0.85rem; line-height: 1.9;
+      color: var(--mid-gray); margin-bottom: 1.2rem; font-weight: 300;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    .stat {
+      border-left: 2px solid var(--gold); padding-left: 1.2rem;
+    }
+    .stat-num {
+      font-family: var(--serif); font-size: 2.5rem; color: var(--charcoal);
+      font-weight: 300; line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--mid-gray); margin-top: 0.3rem;
+    }
+
+    /* ── SERVICES ── */
+    .services { background: #fff; text-align: center; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2px; margin-top: 3rem; text-align: left;
+    }
+    .service-card {
+      padding: 2.5rem; background: #fff; border: 1px solid rgba(184,150,90,0.15);
+      transition: border-color 0.25s, box-shadow 0.25s;
+      cursor: default;
+    }
+    .service-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 24px rgba(184,150,90,0.1);
+    }
+    .service-icon {
+      width: 40px; height: 40px; margin-bottom: 1.2rem;
+      stroke: var(--gold); fill: none; stroke-width: 1.5;
+    }
+    .service-title {
+      font-family: var(--serif); font-size: 1.25rem; color: var(--charcoal);
+      font-weight: 300; margin-bottom: 0.7rem; line-height: 1.3;
+    }
+    .service-desc {
+      font-family: var(--sans); font-size: 0.78rem; color: var(--mid-gray);
+      line-height: 1.8; font-weight: 300;
+    }
+
+    /* ── APPROACH ── */
+    .approach {
+      background: var(--off-white);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    .approach .section-heading { color: var(--charcoal); }
+    .approach p {
+      font-family: var(--sans); font-size: 0.85rem; line-height: 1.9;
+      color: var(--mid-gray); font-weight: 300;
+    }
+    .approach-steps { display: flex; flex-direction: column; gap: 2rem; }
+    .step {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+    }
+    .step-num {
+      font-family: var(--serif); font-size: 2rem; color: var(--gold);
+      font-weight: 400; line-height: 1; min-width: 2rem;
+    }
+    .step-content h4 {
+      font-family: var(--serif); font-size: 1.15rem; color: var(--charcoal);
+      font-weight: 300; margin-bottom: 0.4rem;
+    }
+    .step-content p {
+      font-size: 0.78rem; color: var(--mid-gray);
+    }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--off-white); text-align: center; }
+    .contact-inner { max-width: 600px; margin: 0 auto; }
+    .contact-inner > p {
+      font-family: var(--sans); font-size: 0.85rem; line-height: 1.9;
+      color: var(--mid-gray); margin-bottom: 2.5rem; font-weight: 300;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; text-align: left; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--mid-gray); font-weight: 500;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 300;
+      padding: 0.8rem 1rem; border: 1px solid rgba(184,150,90,0.3);
+      background: #fff; color: var(--charcoal);
+      outline: none; transition: border-color 0.2s;
+      -webkit-appearance: none; border-radius: 0;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .submit-btn {
+      font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; font-weight: 500;
+      padding: 1.1rem; border: none; cursor: pointer;
+      background: var(--charcoal); color: #fff; transition: background 0.25s;
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover { background: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #fff;
+      border-top: 1px solid rgba(184,150,90,0.2);
+      padding: 3rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: var(--serif); font-size: 1.2rem; letter-spacing: 0.2em;
+      color: var(--charcoal); font-weight: 300;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-family: var(--sans); font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--mid-gray); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      font-family: var(--sans); font-size: 0.65rem; color: #aaa;
+      letter-spacing: 0.05em;
+    }
+    .footer-socials { display: flex; gap: 1.2rem; align-items: center; }
+    .footer-socials a {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border: 1px solid rgba(184,150,90,0.35);
+      color: var(--mid-gray); transition: all 0.25s; text-decoration: none;
+    }
+    .footer-socials a:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-socials svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .about, .approach { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">
+    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="16" stroke="#b8965a" stroke-width="1.2"/>
+      <text x="18" y="24" font-family="Cormorant Garamond, Georgia, serif" font-size="16"
+            fill="#1c1c1c" text-anchor="middle" font-weight="400">K</text>
+    </svg>
+    <div class="nav-logo-text">
+      <span>KEANE</span>
+      <span>MARKETING GROUP</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div style="display:flex;gap:0.7rem;">
+      <a href="https://www.instagram.com/keanemarketinggroup/" target="_blank" style="display:flex;align-items:center;color:var(--mid-gray);transition:color 0.2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--mid-gray)'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/company/keanemarketinggroup/" target="_blank" style="display:flex;align-items:center;color:var(--mid-gray);transition:color 0.2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--mid-gray)'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><line x1="7" y1="7" x2="7" y2="7.5" stroke-width="2.5"/><path d="M11 10v7M11 13a3 3 0 0 1 6 0v4"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@keanemarketinggro" target="_blank" style="display:flex;align-items:center;color:var(--mid-gray);transition:color 0.2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--mid-gray)'">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+      </a>
+    </div>
+    <a class="nav-cta" href="#contact">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-logo">
+    <svg viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="55" cy="55" r="50" stroke="#b8965a" stroke-width="1.5"/>
+      <text x="55" y="72" font-family="Cormorant Garamond, Georgia, serif" font-size="46"
+            fill="#1c1c1c" text-anchor="middle" font-weight="300">K</text>
+    </svg>
+  </div>
+  <h1 class="hero-name">KEANE</h1>
+  <div class="hero-divider"></div>
+  <p class="hero-sub">Marketing Group</p>
+  <p class="hero-tagline">Full-service digital marketing built to drive qualified leads, elevate your brand, and deliver measurable ROI.</p>
+  <a class="hero-btn" href="#services">Explore Services</a>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <p class="section-label">Who We Are</p>
+    <h2 class="section-heading">Focused on growth, driven by results</h2>
+    <div class="section-divider"></div>
+    <p>Keane Marketing Group is a digital marketing agency built for businesses that want results — not just activity. We combine enterprise-level strategy with hands-on execution, bringing Fortune 500 marketing expertise to local and growing brands.</p>
+    <p>From paid media and local SEO to content strategy and performance reporting, every service is grounded in analytics and aligned with your business goals — no vanity metrics, no guesswork.</p>
+  </div>
+  <div class="about-stats">
+    <div class="stat">
+      <div class="stat-num">4+</div>
+      <div class="stat-label">Years of Digital Marketing Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Full</div>
+      <div class="stat-label">Funnel Strategy &amp; Execution</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">ROI</div>
+      <div class="stat-label">Always the Bottom Line</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Local</div>
+      <div class="stat-label">SEO &amp; Lead Generation Focus</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-label">What We Do</p>
+  <h2 class="section-heading">Full-Spectrum Digital Marketing</h2>
+  <div class="section-divider" style="margin: 0 auto 1rem;"></div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40"><polyline points="5,30 13,20 20,25 28,12 35,18"/><circle cx="35" cy="18" r="2" fill="#b8965a" stroke="none"/></svg>
+      <h3 class="service-title">Analytics &amp; Performance Reporting</h3>
+      <p class="service-desc">Comprehensive reporting across website traffic, lead volume, cost per lead, conversion rates, and campaign ROI using Google Analytics, Google Search Console, and ad platform dashboards.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40"><rect x="5" y="12" width="13" height="20" rx="1"/><rect x="22" y="6" width="13" height="26" rx="1"/><line x1="11" y1="8" x2="11" y2="12"/><line x1="28" y1="2" x2="28" y2="6"/></svg>
+      <h3 class="service-title">Paid Media Campaigns</h3>
+      <p class="service-desc">Building, managing, and optimizing campaigns across Google PPC Ads, Meta Ads, and other platforms to maximize return on ad spend and drive qualified local lead flow.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 6 A14 14 0 0 1 34 20"/><line x1="20" y1="6" x2="20" y2="20"/><line x1="20" y1="20" x2="30" y2="14"/></svg>
+      <h3 class="service-title">Local Service Ads (LSA)</h3>
+      <p class="service-desc">End-to-end setup and management of Local Service Ads — including profile maintenance, review management, budget allocation, and lead tracking — for businesses that serve local markets.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="8"/><line x1="20" y1="5" x2="20" y2="12"/><line x1="20" y1="28" x2="20" y2="35"/><line x1="5" y1="20" x2="12" y2="20"/><line x1="28" y1="20" x2="35" y2="20"/></svg>
+      <h3 class="service-title">Local SEO &amp; Google Business Profile</h3>
+      <p class="service-desc">Managing your Google Business Profile for Map Pack rankings, executing local SEO strategy, and building keyword-optimized content that drives qualified traffic from your target geography.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40"><rect x="5" y="8" width="30" height="22" rx="2"/><circle cx="13" cy="19" r="4"/><path d="M24 15 L32 15 M24 19 L32 19 M24 23 L28 23"/></svg>
+      <h3 class="service-title">Social Media Management</h3>
+      <p class="service-desc">Developing and managing content strategy across Facebook, Instagram, Google Business Profile, LinkedIn, and YouTube to grow brand awareness, engagement, and community — including B2B visibility, SEO-driven video content, and performance analytics.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40"><rect x="5" y="10" width="30" height="22" rx="2"/><path d="M5 16 L20 23 L35 16"/></svg>
+      <h3 class="service-title">Email Marketing</h3>
+      <p class="service-desc">Creating and executing email campaigns to nurture leads, re-engage past customers, and support seasonal promotions — built to convert, not just send.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40"><rect x="5" y="6" width="22" height="28" rx="2"/><rect x="13" y="6" width="22" height="28" rx="2"/><line x1="19" y1="14" x2="29" y2="14"/><line x1="19" y1="20" x2="29" y2="20"/><line x1="19" y1="26" x2="25" y2="26"/></svg>
+      <h3 class="service-title">Website Optimization</h3>
+      <p class="service-desc">Evaluating and improving your site for mobile-friendliness, SEO performance, lead conversion, and brand consistency — including speed-to-lead tools like live chat and SMS widgets.</p>
+    </div>
+
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M14 20 Q20 12 26 20 Q20 28 14 20"/><circle cx="20" cy="20" r="3"/></svg>
+      <h3 class="service-title">Brand Strategy &amp; Positioning</h3>
+      <p class="service-desc">Defining how your brand looks, sounds, and shows up across every channel — from messaging and voice to visual identity guidance — so your marketing works harder and your audience connects faster.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div>
+    <p class="section-label">How We Work</p>
+    <h2 class="section-heading">A process built around your growth.</h2>
+    <div class="section-divider"></div>
+    <p>Every engagement starts with understanding your business, your customers, and your goals. We build strategy before tactics — then execute with precision, measure everything, and optimize continuously.</p>
+  </div>
+  <div class="approach-steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-content">
+        <h4>Discovery &amp; Audit</h4>
+        <p>We assess your current digital presence, competitors, and opportunities across all channels.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-content">
+        <h4>Strategy &amp; Planning</h4>
+        <p>A tailored roadmap is built around your specific goals, audience, and budget.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-content">
+        <h4>Execution</h4>
+        <p>Campaigns go live with full setup, creative, targeting, and tracking in place from day one.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-content">
+        <h4>Measure &amp; Optimize</h4>
+        <p>Regular reporting and continuous optimization ensure your investment keeps compounding.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <p class="section-label">Work With Us</p>
+    <h2 class="section-heading">Let's Build Something Together</h2>
+    <div class="section-divider" style="margin: 0 auto 1.5rem;"></div>
+    <p>Ready to grow? Tell us about your business and goals and we'll be in touch within one business day. You can also reach us directly at <a href="mailto:Support@keanemarketing.com" style="color:var(--gold);text-decoration:none;">Support@keanemarketing.com</a>.</p>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" placeholder="Jane Smith" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="jane@company.com" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="company">Company</label>
+          <input type="text" id="company" placeholder="Your Business Name" />
+        </div>
+        <div class="form-group">
+          <label for="service">Service Interest</label>
+          <select id="service">
+            <option value="">Select a service...</option>
+            <option>Paid Media (Google / Meta Ads)</option>
+            <option>Local SEO &amp; Google Business Profile</option>
+            <option>Local Service Ads (LSA)</option>
+            <option>Social Media Management</option>
+            <option>Email Marketing</option>
+            <option>Reputation Management</option>
+            <option>Website Optimization</option>
+            <option>Full-Service Engagement</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message">Tell Us About Your Goals</label>
+        <textarea id="message" placeholder="What are you looking to achieve? Any context about your business is helpful..."></textarea>
+      </div>
+      <button class="submit-btn" type="submit">Send Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KEANE <span>·</span> MARKETING GROUP</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#approach">Approach</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-socials">
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/keanemarketinggroup/" target="_blank" aria-label="Instagram">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <!-- LinkedIn -->
+    <a href="https://www.linkedin.com/company/keanemarketinggroup/" target="_blank" aria-label="LinkedIn">
+      <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><line x1="7" y1="7" x2="7" y2="7.5" stroke-width="2.5"/><path d="M11 10v7M11 13a3 3 0 0 1 6 0v4"/></svg>
+    </a>
+    <!-- TikTok -->
+    <a href="https://www.tiktok.com/@keanemarketinggro" target="_blank" aria-label="TikTok">
+      <svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+    </a>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.3rem;">
+    <a href="mailto:Support@keanemarketing.com" style="font-family:var(--sans);font-size:0.68rem;letter-spacing:0.05em;color:var(--gold);text-decoration:none;">Support@keanemarketing.com</a>
+    <div class="footer-copy">&copy; 2026 Keane Marketing Group. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#b8965a';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Inquiry';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 4000);
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = 1; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.service-card, .step, .stat').forEach(el => {
+    el.style.opacity = 0; el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
