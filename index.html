@@ -560,16 +560,31 @@
 <script>
   function handleSubmit(e) {
     e.preventDefault();
-    const btn = e.target.querySelector('.submit-btn');
-    btn.textContent = 'Message Sent ✓';
-    btn.style.background = '#b8965a';
+    const form = e.target;
+    const btn = form.querySelector('.submit-btn');
+    btn.textContent = 'Sending...';
     btn.disabled = true;
-    setTimeout(() => {
-      btn.textContent = 'Send Inquiry';
-      btn.style.background = '';
+
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    })
+    .then(() => {
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = '#b8965a';
+      form.reset();
+      setTimeout(() => {
+        btn.textContent = 'Send Inquiry';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+    })
+    .catch(() => {
+      btn.textContent = 'Error — please email us directly';
+      btn.style.background = '#999';
       btn.disabled = false;
-      e.target.reset();
-    }, 4000);
+    });
   }
 
   // Fade-in on scroll
