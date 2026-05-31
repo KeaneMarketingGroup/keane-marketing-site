@@ -606,6 +606,10 @@
       btn.textContent = 'Message Sent ✓';
       btn.style.background = '#b8965a';
       form.reset();
+      // Fire GA4 conversion event
+      if (typeof gtag === 'function') {
+        gtag('event', 'qualify_lead', { event_category: 'contact_form', event_label: 'Contact Form Submission' });
+      }
       setTimeout(() => {
         btn.textContent = 'Send Inquiry';
         btn.style.background = '';
